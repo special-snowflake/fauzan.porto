@@ -145,22 +145,6 @@
                 ]
             },
             {
-                "id": 3,
-                "projectName": "Personal Portfolio",
-                "imagePath": "/assets/images/projects/portfolio.png",
-                "desc": "The web application you're browsing right now.",
-                "link": {
-                    "url": "https://github.com/special-snowflake/fauzan.porto",
-                    "label": "Portfolio"
-                },
-                "tag": [
-                    "next.js",
-                    "tailwind",
-                    "frontend",
-                    "open source"
-                ]
-            },
-            {
                 "id": 4,
                 "imagePath": "/assets/images/projects/money-tracker.webp",
                 "projectName": "Money Tracker",
@@ -207,6 +191,24 @@
                     "llm",
                     "rag",
                     "embeddings"
+                ]
+            },
+            {
+                "id": 3,
+                "projectName": "Personal Portfolio",
+                "imagePath": "/assets/images/projects/portfolio.png",
+                "desc": "The web application you're browsing right now. An editorial monochrome redesign built with Next.js 16 and React 19, featuring a WebGL shader hero, scroll-driven motion that respects reduced-motion settings, and a filterable project index.",
+                "link": {
+                    "url": "https://github.com/special-snowflake/fauzan.porto",
+                    "label": "Portfolio"
+                },
+                "tag": [
+                    "next.js",
+                    "react",
+                    "webgl",
+                    "tailwind",
+                    "frontend",
+                    "open source"
                 ]
             }
         ]
