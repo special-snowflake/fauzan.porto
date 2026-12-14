@@ -1,4 +1,4 @@
-import { Inter, Raleway } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 
 /**
  * Pages Router font definitions — deliberately a SEPARATE module from src/fonts.js.
@@ -12,18 +12,16 @@ import { Inter, Raleway } from 'next/font/google';
  * Same families/weights as src/fonts.js — keep the two in sync.
  */
 
-const roobert = Inter({
+const sans = Geist({
   subsets: ['latin'],
-  weight: ['300', '400', '600'],
-  variable: '--font-inter-src',
+  variable: '--font-sans-src',
   display: 'swap'
 });
 
-const raleway = Raleway({
+const mono = Geist_Mono({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-raleway-src',
+  variable: '--font-mono-src',
   display: 'swap'
 });
 
-export const fontVariables = `${roobert.variable} ${raleway.variable}`;
+export const fontVariables = `${sans.variable} ${mono.variable}`;

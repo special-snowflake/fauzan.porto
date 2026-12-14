@@ -19,7 +19,7 @@
             },
             {
                 "href": "/contacts",
-                "label": "Contacts"
+                "label": "Contact"
             }
         ]
     },
@@ -49,7 +49,11 @@
     "dashboard": {
         "backgroundLeft": "/assets/images/bg-pattern-white.webp",
         "imageLeft": "/assets/images/main.jpeg",
-        "welcomeBadge": "👋 Welcome to my portfolio",
+        "aboutLabel": "About",
+        "aboutStatement": "Modern, responsive web applications, built end to end.",
+        "role": "Full-Stack Developer",
+        "heroSummary": "I build modern, responsive web applications with React, Next.js and Node.js.",
+        "stack": ["React", "Next.js", "Node.js"],
         "name": "Ahmad Fauzan",
         "headline": "I'm Ahmad Fauzan",
         "desc": "Welcome to my portfolio.",
@@ -61,31 +65,32 @@
             },
             {
                 "value": "4+",
-                "label": "Years Exp"
+                "label": "Years experience"
             }
         ],
         "cta": [
             {
                 "href": "/projects",
-                "label": "View My Projects",
+                "label": "View projects",
                 "variant": "primary"
             },
             {
                 "href": "/contacts",
-                "label": "Get In Touch",
+                "label": "Get in touch",
                 "variant": "secondary"
             }
         ]
     },
     "projects": {
-        "eyebrow": "MY_WORK.exe",
-        "heading": "Featured Projects",
+        "eyebrow": "Projects",
+        "heading": "Selected projects",
         "desc": "A selection of projects I've worked on over the past few years.",
-        "projectCountText": "projects loaded",
+        "projectCountText": "projects",
+        "viewAllLabel": "View all projects",
         "cta": {
             "heading": "Interested in working together?",
             "description": "I'm always open to discussing new projects and creative ideas.",
-            "buttonLabel": "Get in Touch",
+            "buttonLabel": "Get in touch",
             "buttonHref": "/contacts"
         },
         "list": [
@@ -207,12 +212,12 @@
         ]
     },
     "contactsPage": {
-        "badge": "💬 Let's Connect",
-        "heading": "Get in Touch",
+        "badge": "Contact",
+        "heading": "Get in touch",
         "description": "I'm always open to new opportunities and interesting projects. Feel free to reach out!",
-        "emailHeading": "Prefer Email?",
+        "emailHeading": "Prefer email?",
         "emailDescription": "Send me a message directly and I'll get back to you as soon as possible.",
-        "emailButtonLabel": "Send Email"
+        "emailButtonLabel": "Send email"
     },
     "contacts": [
         {
@@ -221,7 +226,7 @@
             "type": "linkedin"
         },
         {
-            "label": "Github",
+            "label": "GitHub",
             "url": "https://github.com/special-snowflake",
             "type": "github"
         },

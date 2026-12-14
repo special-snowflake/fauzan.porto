@@ -19,7 +19,7 @@ export default function RootLayout({ children }) {
   // Font CSS variables are declared on <html> so `var(--font-roobert)`
   // resolves for body copy as well as for elements that re-declare it.
   return (
-    <html lang={data.metadata.language} className={fontVariables}>
+    <html lang={data.metadata.language} className={fontVariables} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

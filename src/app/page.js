@@ -1,10 +1,14 @@
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import ProjectCard from '@/components/ProjectCard';
+import ContactBanner from '@/components/ContactBanner';
+import Magnetic from '@/components/Magnetic';
+import ProjectStack from '@/components/ProjectStack';
 import IridescentBackdrop from '@/components/IridescentBackdrop';
-import ScrollBadge from '@/components/ScrollBadge';
-import HeroHeadline from '@/components/HeroHeadline';
+import ScrollCue from '@/components/ScrollCue';
+import CountUp from '@/components/CountUp';
+import HeroIntro from '@/components/HeroIntro';
+import Reveal from '@/components/Reveal';
 import TiltImage from '@/components/TiltImage';
 import { mapper, projectsInDisplayOrder } from '@/helpers/mapper';
 
@@ -21,33 +25,45 @@ const Home = () => {
     <>
       <Header />
 
-      <main>
+      <main id="main">
         {/* ── HERO — one monumental phrase over the iridescent media ── */}
         <section className="on-dark hero-viewport">
           <IridescentBackdrop />
 
-          <div className="container-page" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-            <HeroHeadline name={data.name} />
+          <div className="container-page" style={{ position: 'relative', zIndex: 1 }}>
+            <HeroIntro
+              name={data.name}
+              role={data.role}
+              summary={data.heroSummary}
+              cta={data.cta}
+            />
           </div>
 
-          <ScrollBadge />
+          <dl className="hero-stats">
+            {data.stats.map((stat) => (
+              <div key={stat.label} className="hero-stats__item">
+                <dt className="hero-stats__label">{stat.label}</dt>
+                <dd className="hero-stats__value">
+                  <CountUp value={stat.value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <ScrollCue />
         </section>
 
-        {/* ── MANIFESTO — 78px whisper weight on paper ── */}
+        {/* ── ABOUT — numbered label + one clear statement ── */}
         <section className="surface-paper container-page section-gap-lg">
-          <p className="eyebrow" style={{ color: 'var(--color-felt-gray)' }}>
-            {data.welcomeBadge}
-          </p>
+          <Reveal as="p" className="section-label">
+            <span className="section-label__num">01</span>
+            <span className="section-label__rule" aria-hidden="true" />
+            <span>{data.aboutLabel}</span>
+          </Reveal>
 
-          <h2 className="heading-whisper" style={{ marginTop: 'var(--spacing-28)', maxWidth: '22ch' }}>
-            {data.extendedBio}
-          </h2>
-
-          <hr className="rule" style={{ marginBlock: 'var(--section-gap)' }} />
-
-          <p className="body-muted" style={{ maxWidth: '58ch' }}>
-            {data.desc}
-          </p>
+          <Reveal as="h2" delay={0.08} className="heading-whisper" style={{ marginTop: 'var(--spacing-40)', maxWidth: '20ch' }}>
+            {data.aboutStatement}
+          </Reveal>
         </section>
 
         {/* ── ADJACENT BANDS — portrait left, statement right ── */}
@@ -62,7 +78,7 @@ const Home = () => {
           >
             <TiltImage src={data.imageLeft} alt={data.name} priority />
 
-            <div>
+            <Reveal delay={0.1}>
               <h2 className="heading-accent">{data.headline}</h2>
 
               <p className="body-copy" style={{ marginTop: 'var(--spacing-28)', maxWidth: '48ch' }}>
@@ -71,82 +87,50 @@ const Home = () => {
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--element-gap)', marginTop: 'var(--spacing-40)' }}>
                 {data.cta.map((button) => (
-                  <Link
-                    key={button.href}
-                    href={button.href}
-                    className={button.variant === 'primary' ? 'pill-ghost' : 'pill-ghost'}
-                  >
-                    {button.label}
-                  </Link>
+                  <Magnetic key={button.href}>
+                    <Link href={button.href} className="pill-ghost">
+                      {button.label}
+                    </Link>
+                  </Magnetic>
                 ))}
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── INVERSE BAND — stats ── */}
-        <section className="surface-obsidian on-dark">
-          <div
-            className="container-page"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-              gap: 'var(--section-gap)',
-              paddingBlock: 'var(--section-gap)'
-            }}
-          >
-            {data.stats.map((stat) => (
-              <div key={stat.label}>
-                <p className="heading-anchor" style={{ color: 'var(--color-paper)' }}>
-                  {stat.value}
-                </p>
-                <p className="caption" style={{ color: 'var(--color-ash-mist)', marginTop: 'var(--spacing-12)' }}>
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+            </Reveal>
           </div>
         </section>
 
         {/* ── SELECTED WORK — single-column list rows ── */}
         <section className="surface-paper container-page section-gap-lg">
-          <p className="eyebrow" style={{ color: 'var(--color-felt-gray)' }}>
-            {projects.eyebrow}
-          </p>
+          <Reveal as="p" className="section-label">
+            <span className="section-label__num">02</span>
+            <span className="section-label__rule" aria-hidden="true" />
+            <span>{projects.eyebrow}</span>
+          </Reveal>
 
-          <h2 className="heading-whisper" style={{ marginTop: 'var(--spacing-28)' }}>
+          <Reveal as="h2" delay={0.08} className="heading-whisper" style={{ marginTop: 'var(--spacing-40)' }}>
             {projects.heading}
-          </h2>
+          </Reveal>
 
-          <div style={{ display: 'grid', gap: 'var(--spacing-64)', marginTop: 'var(--spacing-64)' }}>
-            {featured.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
+          <div style={{ marginTop: 'var(--spacing-64)' }}>
+            <ProjectStack projects={featured} />
           </div>
 
           <div style={{ marginTop: 'var(--spacing-64)' }}>
-            <Link href="/projects" className="pill-ghost">
-              {projects.projectCountText}
-              {` (${projects.list.length})`}
-            </Link>
+            <Magnetic>
+              <Link href="/projects" className="pill-ghost">
+                {projects.viewAllLabel}
+                {` (${projects.list.length})`}
+              </Link>
+            </Magnetic>
           </div>
         </section>
 
-        {/* ── CLOSING STATEMENT ── */}
-        <section className="surface-paper container-page section-gap-lg">
-          <hr className="rule" />
-          <h2 className="heading-anchor" style={{ marginTop: 'var(--section-gap)', maxWidth: '18ch' }}>
-            {projects.cta.heading}
-          </h2>
-          <p className="body-muted" style={{ marginTop: 'var(--spacing-28)', maxWidth: '52ch' }}>
-            {projects.cta.description}
-          </p>
-          <div style={{ marginTop: 'var(--spacing-40)' }}>
-            <Link href={projects.cta.buttonHref} className="pill-ghost">
-              {projects.cta.buttonLabel}
-            </Link>
-          </div>
-        </section>
+        {/* ── CLOSING STATEMENT — video contact banner ── */}
+        <ContactBanner
+          heading={projects.cta.heading}
+          description={projects.cta.description}
+          buttonLabel={projects.cta.buttonLabel}
+          href={projects.cta.buttonHref}
+        />
       </main>
 
       <Footer />

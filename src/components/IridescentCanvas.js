@@ -6,16 +6,16 @@ import { useEffect, useRef } from 'react';
  * Shader-driven liquid iridescence — the hero's only chromatic surface.
  *
  * Raw WebGL2 (fallback WebGL1) fullscreen fragment shader. Domain-warped fbm
- * noise produces a flowing, molten liquid field that blends the DESIGN.md
- * palette — sage (160,224,171) -> molten amber (255,172,46) -> deep oxblood
- * (165,45,37) — at a patient tempo (time scaled by 0.06), with a subtle
- * pointer-driven warp so the liquid responds to the cursor.
+ * noise produces a flowing liquid field in the contact-banner video's pearl /
+ * lilac palette at a patient tempo. The pointer is eased (not snapped) and only
+ * offsets the field + adds a soft light, so it is smooth and cheap. Renders at
+ * reduced resolution and pauses when off-screen or the tab is hidden.
  *
  * Zero dependencies. The CSS .iridescent__layer spans behind this canvas act as
  * a static fallback whenever WebGL is unavailable; the .iridescent__veil sits
  * on top to keep the white headline legible.
  */
-const IridescentCanvas = () => {
+const IridescentCanvas = ({ onReady }) => {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -58,7 +58,7 @@ const IridescentCanvas = () => {
         float v = 0.0;
         float a = 0.6;
         mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 3; i++) {
           v += a * noise(p);
           p = rot * p * 2.0;
           a *= 0.55;
@@ -80,27 +80,29 @@ const IridescentCanvas = () => {
                       fbm(p + 1.8 * q + vec2(8.3, 2.8) - t * 0.4));
         float f = fbm(p + 1.6 * r); // fine detail
 
-        // subtle cursor response
-        vec2 m = u_mouse * vec2(aspect, 1.0);
-        f += 0.15 * fbm(p * 1.5 + m * 2.0 - t);
+        // cursor response is a cheap, smoothed offset of the flow plus a soft glow —
+        // no extra noise evaluations per pixel
+        vec2 m = u_mouse;
+        f += 0.12 * (m.x - 0.5) - 0.08 * (m.y - 0.5);
 
-        vec3 sage    = vec3(160.0, 224.0, 171.0) / 255.0;
-        vec3 amber   = vec3(255.0, 172.0, 46.0) / 255.0;
-        vec3 oxblood = vec3(165.0, 45.0, 37.0) / 255.0;
+        // Palette sampled from the contact-banner video: periwinkle shadow ->
+        // lilac -> mauve-pink -> pearl highlight.
+        vec3 c0 = vec3(0.30, 0.31, 0.50);
+        vec3 c1 = vec3(0.60, 0.61, 0.80);
+        vec3 c2 = vec3(0.80, 0.70, 0.79);
+        vec3 c3 = vec3(0.94, 0.89, 0.85);
 
-        // Symmetric sweep that provably spans the whole ramp: uv-based term is
-        // [-0.55, +0.55] around 0.5, so v touches 0 (sage) and 1 (oxblood) at the
-        // frame corners even before the liquid warp. The warp then breaks the
-        // diagonal into flowing blobs — never a flat gradient.
-        float sweep = uv.x * 0.55 + uv.y * 0.55; // 0 at origin, ~1.1 at far corner
-        float warp = f + 0.15 * fbm(p * 1.5 + m * 2.0 - t);
-        float v = clamp(0.5 + (sweep - 0.55) + warp * 0.8, 0.0, 1.0);
-        vec3 col = v < 0.5
-          ? mix(sage, amber, v * 2.0)
-          : mix(amber, oxblood, (v - 0.5) * 2.0);
+        float sweep = uv.x * 0.45 + uv.y * 0.45;
+        float v = clamp(0.5 + (sweep - 0.45) + f * 0.8, 0.0, 1.0);
+        vec3 col = v < 0.4
+          ? mix(c0, c1, v / 0.4)
+          : v < 0.72
+            ? mix(c1, c2, (v - 0.4) / 0.32)
+            : mix(c2, c3, (v - 0.72) / 0.28);
 
-        float glow = smoothstep(0.55, 0.95, v);
-        col += vec3(0.05, 0.03, 0.02) * glow;
+        // soft light that follows the (smoothed) cursor
+        float d = distance(uv * vec2(aspect, 1.0), m * vec2(aspect, 1.0));
+        col += vec3(0.10, 0.09, 0.12) * smoothstep(0.55, 0.0, d);
 
         gl_FragColor = vec4(col, 1.0);
       }
@@ -143,19 +145,37 @@ const IridescentCanvas = () => {
     let height = 0;
     let raf = 0;
     const start = performance.now();
-    let mx = 0.5;
+    let tx = 0.5; // pointer target (top-left origin, 0..1)
+    let ty = 0.5;
+    let mx = 0.5; // eased pointer actually sent to the shader
     let my = 0.5;
+    let last = start;
+    let visible = true;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-      height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+      // The field is soft and blurry by nature: render at ~55% resolution and let
+      // the browser upscale. Big GPU saving, no visible difference.
+      const dpr = Math.min(window.devicePixelRatio || 1, 2) * 0.55;
+      const nextW = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+      const nextH = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+      // Assigning canvas.width reallocates + clears the drawing buffer even when the
+      // value is unchanged; mobile fires `resize` as the URL bar collapses mid-scroll.
+      if (nextW === width && nextH === height) return false;
+      width = nextW;
+      height = nextH;
       canvas.width = width;
       canvas.height = height;
       gl.viewport(0, 0, width, height);
+      return true;
     };
 
     const draw = (now) => {
+      // frame-rate independent easing -> glides instead of snapping
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      const k = 1 - Math.exp(-dt * 2.2);
+      mx += (tx - mx) * k;
+      my += (ty - my) * k;
       gl.uniform2f(uRes, width, height);
       gl.uniform1f(uTime, (now - start) / 1000);
       gl.uniform2f(uMouse, mx, my);
@@ -165,30 +185,67 @@ const IridescentCanvas = () => {
     const onLost = (e) => {
       e.preventDefault();
       cancelAnimationFrame(raf);
+      raf = 0;
+      onReady?.(false); // bring the CSS fallback layers back
+    };
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Resizing clears the buffer. The animated path redraws on the next frame;
+    // the static reduced-motion path has no loop, so it must redraw itself.
+    const settledFrame = () => draw(start + 4000);
+    const onResize = () => {
+      if (resize() && reduce.matches) settledFrame();
     };
 
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', onResize);
     canvas.addEventListener('webglcontextlost', onLost, false);
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduce.matches) {
-      draw(start + 4000); // one settled static frame
+      settledFrame(); // one settled static frame
+      onReady?.(true);
     } else {
       const onMove = (e) => {
-        mx = e.clientX / window.innerWidth;
-        my = 1 - e.clientY / window.innerHeight;
+        tx = e.clientX / window.innerWidth;
+        ty = e.clientY / window.innerHeight;
       };
       window.addEventListener('pointermove', onMove, { passive: true });
+
+      let announced = false;
       const loop = (now) => {
         draw(now);
+        if (!announced) {
+          announced = true;
+          onReady?.(true); // first real frame is on screen: the fallback can stand down
+        }
         raf = requestAnimationFrame(loop);
       };
-      raf = requestAnimationFrame(loop);
+      const run = () => {
+        if (raf || !visible || document.hidden) return;
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+      };
+      const halt = () => {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      };
+
+      // Don't burn GPU while the hero is scrolled away or the tab is hidden.
+      const io = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) run();
+        else halt();
+      });
+      io.observe(canvas);
+      const onVisibility = () => (document.hidden ? halt() : run());
+      document.addEventListener('visibilitychange', onVisibility);
+      run();
 
       return () => {
-        cancelAnimationFrame(raf);
-        window.removeEventListener('resize', resize);
+        halt();
+        io.disconnect();
+        document.removeEventListener('visibilitychange', onVisibility);
+        window.removeEventListener('resize', onResize);
         window.removeEventListener('pointermove', onMove);
         canvas.removeEventListener('webglcontextlost', onLost);
         gl.deleteProgram(prog);
@@ -197,12 +254,12 @@ const IridescentCanvas = () => {
     }
 
     return () => {
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
       canvas.removeEventListener('webglcontextlost', onLost);
       gl.deleteProgram(prog);
       gl.deleteBuffer(buf);
     };
-  }, []);
+  }, [onReady]);
 
   return (
     <canvas

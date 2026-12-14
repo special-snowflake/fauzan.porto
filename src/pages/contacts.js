@@ -1,8 +1,10 @@
 import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ContactBanner from '@/components/ContactBanner';
 import PageShell from '@/components/PageShell';
-import Icon from '@/components/Icons';
+import ContactList from '@/components/ContactList';
+import Reveal from '@/components/Reveal';
 import { mapper } from '@/helpers/mapper';
 
 const ContactPage = ({ contacts, contactsPageData }) => {
@@ -10,65 +12,40 @@ const ContactPage = ({ contacts, contactsPageData }) => {
   const emailHref = emailContact ? emailContact.url : 'mailto:ahmadfauzan.dev@gmail.com';
 
   return (
-    <PageShell title="Contacts">
+    <PageShell title="Contact">
       <Header />
 
-      <main>
+      <main id="main">
         {/* ── SECTION HEADER ── */}
         <section className="surface-paper container-page" style={{ paddingTop: 'calc(66px + var(--spacing-68))' }}>
-          <p className="eyebrow" style={{ color: 'var(--color-felt-gray)' }}>
-            {contactsPageData.badge}
-          </p>
+          <Reveal as="p" className="section-label">
+            <span className="section-label__num">03</span>
+            <span className="section-label__rule" aria-hidden="true" />
+            <span>{contactsPageData.badge}</span>
+          </Reveal>
 
-          <h1 className="heading-whisper" style={{ marginTop: 'var(--spacing-28)' }}>
+          <Reveal as="h1" delay={0.08} className="heading-whisper" style={{ marginTop: 'var(--spacing-40)', maxWidth: '16ch' }}>
             {contactsPageData.heading}
-          </h1>
+          </Reveal>
 
-          <p className="body-muted" style={{ marginTop: 'var(--spacing-28)', maxWidth: '52ch' }}>
+          <Reveal as="p" delay={0.16} className="body-muted" style={{ marginTop: 'var(--spacing-28)', maxWidth: '52ch' }}>
             {contactsPageData.description}
-          </p>
+          </Reveal>
         </section>
 
-        {/* ── CONTACT ROWS — underline-free text links on hairlines ── */}
+        {/* ── CONTACT LIST ── */}
         <section className="surface-paper container-page" style={{ paddingBlock: 'var(--spacing-64)' }}>
-          <hr className="rule" />
-
-          {contacts.map((contact) => (
-            <a
-              key={contact.type}
-              href={contact.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-plain contact-row"
-            >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-28)' }}>
-                <Icon type={contact.type} />
-                <span className="body-copy">{contact.label}</span>
-              </span>
-
-              <span className="caption" style={{ color: 'var(--color-felt-gray)' }}>
-                &#8599;
-              </span>
-            </a>
-          ))}
+          <ContactList contacts={contacts} />
         </section>
 
-        {/* ── EMAIL ── */}
-        <section className="surface-paper container-page" style={{ paddingBottom: 'var(--spacing-68)' }}>
-          <h2 className="heading-accent" style={{ maxWidth: '20ch' }}>
-            {contactsPageData.emailHeading}
-          </h2>
-
-          <p className="body-muted" style={{ marginTop: 'var(--spacing-28)', maxWidth: '48ch' }}>
-            {contactsPageData.emailDescription}
-          </p>
-
-          <div style={{ marginTop: 'var(--spacing-40)' }}>
-            <a href={emailHref} className="pill-ghost">
-              {contactsPageData.emailButtonLabel}
-            </a>
-          </div>
-        </section>
+        {/* ── EMAIL — video contact banner ── */}
+        <ContactBanner
+          heading={contactsPageData.emailHeading}
+          description={contactsPageData.emailDescription}
+          buttonLabel={contactsPageData.emailButtonLabel}
+          href={emailHref}
+          external
+        />
       </main>
 
       <Footer />

@@ -1,4 +1,4 @@
-import { Inter, Raleway } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 
 /**
  * Shared next/font definitions.
@@ -9,22 +9,19 @@ import { Inter, Raleway } from 'next/font/google';
  * for the App Router bundle and the Pages Router routes silently fall back to a
  * system face (Noto Sans).
  *
- * Roobert substitute per DESIGN.md: Inter (geometric-humanist, weights 300/400/600).
+ * Geist (sleek, technical sans) for headings and body; Geist Mono for small labels.
  */
 
-export const roobert = Inter({
+export const sans = Geist({
   subsets: ['latin'],
-  weight: ['300', '400', '600'],
-  variable: '--font-inter-src',
+  variable: '--font-sans-src',
   display: 'swap'
 });
 
-// Raleway — heading accent only, never body or navigation
-export const raleway = Raleway({
+export const mono = Geist_Mono({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-raleway-src',
+  variable: '--font-mono-src',
   display: 'swap'
 });
 
-export const fontVariables = `${roobert.variable} ${raleway.variable}`;
+export const fontVariables = `${sans.variable} ${mono.variable}`;

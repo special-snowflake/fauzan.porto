@@ -1,9 +1,10 @@
 import React from 'react';
-import Link from 'next/link';
-import ProjectCard from '@/components/ProjectCard';
+import ProjectsExplorer from '@/components/ProjectsExplorer';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ContactBanner from '@/components/ContactBanner';
 import PageShell from '@/components/PageShell';
+import Reveal from '@/components/Reveal';
 import { mapper, projectsInDisplayOrder } from '@/helpers/mapper';
 
 const ProjectsPage = ({ projects }) => {
@@ -11,52 +12,36 @@ const ProjectsPage = ({ projects }) => {
     <PageShell title="Projects">
       <Header />
 
-      <main>
+      <main id="main">
         {/* ── SECTION HEADER ── */}
         <section className="surface-paper container-page" style={{ paddingTop: 'calc(66px + var(--spacing-68))' }}>
-          <p className="eyebrow" style={{ color: 'var(--color-felt-gray)' }}>
-            {projects.eyebrow}
-          </p>
+          <Reveal as="p" className="section-label">
+            <span className="section-label__num">02</span>
+            <span className="section-label__rule" aria-hidden="true" />
+            <span>{projects.eyebrow}</span>
+          </Reveal>
 
-          <h1 className="heading-whisper" style={{ marginTop: 'var(--spacing-28)' }}>
+          <Reveal as="h1" delay={0.08} className="heading-whisper" style={{ marginTop: 'var(--spacing-40)', maxWidth: '16ch' }}>
             {projects.heading}
-          </h1>
+          </Reveal>
 
-          <p className="body-muted" style={{ marginTop: 'var(--spacing-28)', maxWidth: '52ch' }}>
+          <Reveal as="p" delay={0.16} className="body-muted" style={{ marginTop: 'var(--spacing-28)', maxWidth: '52ch' }}>
             {projects.desc}
-          </p>
-
-          <div style={{ marginTop: 'var(--spacing-48)' }}>
-            <span className="caption">
-              {projects.list.length} {projects.projectCountText}
-            </span>
-          </div>
+          </Reveal>
         </section>
 
-        {/* ── PROJECT LIST — one full-width row per project ── */}
-        <section className="surface-paper container-page" style={{ paddingBlock: 'var(--spacing-64)' }}>
-          <div style={{ display: 'grid', gap: 'var(--spacing-64)' }}>
-            {projects.list.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
-          </div>
+        {/* ── PROJECT INDEX — filter chips + two-column grid ── */}
+        <section className="surface-paper container-page" style={{ paddingBlock: 'var(--spacing-48) var(--spacing-64)' }}>
+          <ProjectsExplorer projects={projects.list} />
         </section>
 
-        {/* ── CLOSING STATEMENT ── */}
-        <section className="surface-paper container-page" style={{ paddingBottom: 'var(--spacing-68)' }}>
-          <hr className="rule" />
-          <h2 className="heading-anchor" style={{ marginTop: 'var(--section-gap)', maxWidth: '18ch' }}>
-            {projects.cta.heading}
-          </h2>
-          <p className="body-muted" style={{ marginTop: 'var(--spacing-28)', maxWidth: '52ch' }}>
-            {projects.cta.description}
-          </p>
-          <div style={{ marginTop: 'var(--spacing-40)' }}>
-            <Link href={projects.cta.buttonHref} className="pill-ghost">
-              {projects.cta.buttonLabel}
-            </Link>
-          </div>
-        </section>
+        {/* ── CLOSING STATEMENT — video contact banner ── */}
+        <ContactBanner
+          heading={projects.cta.heading}
+          description={projects.cta.description}
+          buttonLabel={projects.cta.buttonLabel}
+          href={projects.cta.buttonHref}
+        />
       </main>
 
       <Footer />

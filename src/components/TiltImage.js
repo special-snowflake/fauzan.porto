@@ -1,46 +1,48 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+
+const MAX_TILT = 4; // degrees
+const SPRING = { stiffness: 120, damping: 20, mass: 0.6 };
 
 /**
- * Feature portrait with a slow 3D pointer tilt. Rotation stays within +/-4deg
- * and eases with the DESIGN.md glide curve cubic-bezier(0.19,1,0.22,1) over
- * 1.25s — patient, never snappy. Disabled under reduced-motion.
+ * Feature portrait with a gentle 3D pointer tilt (within +/-4deg). The tilt lives
+ * in motion values, so pointer movement never re-renders React. Mouse and pen
+ * only: finger drags are scrolling, not hovering. Off under reduced-motion.
  */
 const TiltImage = ({ src, alt, priority = false }) => {
   const reduce = useReducedMotion();
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const rotateX = useSpring(useMotionValue(0), SPRING);
+  const rotateY = useSpring(useMotionValue(0), SPRING);
 
-  const onMove = (e) => {
-    const b = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - b.left) / b.width;
-    const py = (e.clientY - b.top) / b.height;
-    setTilt({ rx: (0.5 - py) * 8, ry: (px - 0.5) * 8 });
+  const onMove = (event) => {
+    if (event.pointerType === 'touch') return;
+    const b = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - b.left) / b.width;
+    const py = (event.clientY - b.top) / b.height;
+    rotateX.set((0.5 - py) * 2 * MAX_TILT);
+    rotateY.set((px - 0.5) * 2 * MAX_TILT);
+  };
+
+  const onLeave = () => {
+    rotateX.set(0);
+    rotateY.set(0);
   };
 
   return (
     <motion.div
+      className="tilt-image"
       onPointerMove={reduce ? undefined : onMove}
-      onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
-      animate={reduce ? { rotateX: 0, rotateY: 0 } : { rotateX: tilt.rx, rotateY: tilt.ry }}
-      transition={{ duration: 1.25, ease: [0.19, 1, 0.22, 1] }}
-      style={{
-        position: 'relative',
-        aspectRatio: '4 / 5',
-        overflow: 'hidden',
-        background: 'var(--surface-ash-mist)',
-        transformPerspective: 1100,
-        willChange: 'transform'
-      }}
+      onPointerLeave={reduce ? undefined : onLeave}
+      style={reduce ? undefined : { rotateX, rotateY, transformPerspective: 1100 }}
     >
       <Image
         src={src}
         fill
         sizes="(max-width: 768px) 100vw, 520px"
         alt={alt}
-        className="project-row__img"
+        className="cover-img"
         priority={priority}
       />
     </motion.div>

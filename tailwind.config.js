@@ -34,7 +34,7 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-roobert)'],
         roobert: ['var(--font-roobert)'],
-        raleway: ['var(--font-raleway)']
+        mono: ['var(--font-mono)']
       },
       fontSize: {
         // DESIGN.md type scale (size / line-height)
@@ -62,28 +62,6 @@ module.exports = {
       backgroundImage: {
         'iridescent-fade':
           'linear-gradient(90deg, rgb(160, 224, 171), rgb(255, 172, 46) 50%, rgb(165, 45, 37))'
-      },
-      transitionTimingFunction: {
-        glide: 'cubic-bezier(0.19, 1, 0.22, 1)'
-      },
-      transitionDuration: {
-        glide: '1250ms',
-        'glide-fast': '800ms'
-      },
-      animation: {
-        'spin-slow': 'spinSlow 24s linear infinite',
-        drift: 'drift 26s ease-in-out infinite alternate'
-      },
-      keyframes: {
-        spinSlow: {
-          from: { transform: 'rotate(0deg)' },
-          to: { transform: 'rotate(360deg)' }
-        },
-        drift: {
-          '0%': { transform: 'translate3d(-4%, -3%, 0) scale(1.05)' },
-          '50%': { transform: 'translate3d(3%, 4%, 0) scale(1.12)' },
-          '100%': { transform: 'translate3d(5%, -2%, 0) scale(1.08)' }
-        }
       }
     }
   },

@@ -7,11 +7,11 @@ import { fontVariables } from '@/fonts-pages';
  *
  * Without this file the Pages Router routes (/projects, /contacts) had no <html>
  * to hang the next/font CSS variables on, so they rendered in the platform
- * fallback face instead of Inter/Raleway.
+ * fallback face instead of Geist.
  */
 export default function Document() {
   return (
-    <Html lang={data.metadata.language} className={fontVariables}>
+    <Html lang={data.metadata.language} className={fontVariables} data-scroll-behavior="smooth">
       <Head />
       <body>
         <Main />
