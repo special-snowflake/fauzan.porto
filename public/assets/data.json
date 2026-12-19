@@ -210,6 +210,17 @@
                     "frontend",
                     "open source"
                 ]
+            },
+            {
+                "id": 7,
+                "projectName": "KALA",
+                "imagePath": "/assets/images/projects/kala.webp",
+                "desc": "A fragrance house from Indonesia with a digital storefront built around the time of day. Three scents, one light that moves between them as you scroll. Built with React, Vite, GSAP and Motion.",
+                "link": {
+                    "url": "https://github.com/special-snowflake/kala",
+                    "label": "KALA Repository"
+                },
+                "tag": ["react", "vite", "typescript", "gsap", "motion"]
             }
         ]
     },
