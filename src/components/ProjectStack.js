@@ -26,7 +26,7 @@ const StackCard = ({ project, index, total, stacking }) => {
     <>
       <motion.article
         className="stack-card"
-        style={{ top: `calc(86px + ${index * 18}px)`, scale: reduce || last || !stacking ? 1 : scale }}
+        style={{ top: `calc(88px + ${index * 16}px)`, scale: reduce || last || !stacking ? 1 : scale }}
       >
         <a
           href={project.link.url}

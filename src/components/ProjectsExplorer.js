@@ -17,15 +17,15 @@ const ProjectCard = ({ project, number, ref }) => {
       // Stable key per project: cards that survive a filter slide to their new
       // slot (transform-only FLIP) instead of remounting and re-fetching.
       layout={!reduce}
-      initial={reduce ? false : { opacity: 0, y: 28 }}
+      initial={reduce ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       exit={reduce ? undefined : { opacity: 0, scale: 0.97, transition: { duration: 0.18 } }}
       transition={{
-        duration: 0.7,
+        duration: 0.6,
         ease: EASE,
-        delay: reduce ? 0 : ((number - 1) % 2) * 0.08,
-        layout: { duration: 0.6, ease: EASE, delay: 0 }
+        delay: reduce ? 0 : ((number - 1) % 2) * 0.06,
+        layout: { duration: 0.5, ease: EASE, delay: 0 }
       }}
     >
       <a href={project.link.url} target="_blank" rel="noopener noreferrer" className="work-card__link">
@@ -40,9 +40,6 @@ const ProjectCard = ({ project, number, ref }) => {
               event.target.src = '/assets/images/not-found.webp';
             }}
           />
-          <p className="work-card__reveal" aria-hidden="true">
-            {project.desc}
-          </p>
           <span className="work-card__badge" aria-hidden="true">
             <ArrowUpRight size={20} />
           </span>

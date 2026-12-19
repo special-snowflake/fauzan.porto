@@ -17,7 +17,7 @@ const ContactPage = ({ contacts, contactsPageData }) => {
 
       <main id="main">
         {/* ── SECTION HEADER ── */}
-        <section className="surface-paper container-page" style={{ paddingTop: 'calc(66px + var(--spacing-68))' }}>
+        <section className="surface-paper container-page" style={{ paddingTop: 'calc(64px + var(--spacing-68))' }}>
           <Reveal as="p" className="section-label">
             <span className="section-label__num">03</span>
             <span className="section-label__rule" aria-hidden="true" />

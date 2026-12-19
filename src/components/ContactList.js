@@ -27,10 +27,10 @@ const ContactList = ({ contacts }) => {
         return (
           <motion.li
             key={contact.type}
-            initial={reduce ? false : { opacity: 0, y: 24 }}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.8, ease: EASE, delay: i * 0.08 }}
+            transition={{ duration: 0.6, ease: EASE, delay: i * 0.06 }}
           >
             <a
               href={contact.url}

@@ -2,16 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import Magnetic from '@/components/Magnetic';
+import { useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 
 const VIDEO_SRC = '/assets/video.mp4';
 
 /**
  * ContactBanner — dark "get in touch" section over a looping video.
- * Rises over the white page like a curtain: the top corners start rounded and
- * flatten as it reaches the top of the viewport (reduced-motion: static, see CSS).
  *
  * The video only loads when the banner is about to come into view, plays only
  * while it is on screen, and never autoplays under reduced-motion (a still frame
@@ -19,8 +16,6 @@ const VIDEO_SRC = '/assets/video.mp4';
  */
 const ContactBanner = ({ heading, description, buttonLabel, href, external = false }) => {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start start'] });
-  const radius = useTransform(scrollYProgress, [0, 1], [72, 0]);
   const reduce = useReducedMotion();
 
   const videoRef = useRef(null);
@@ -49,7 +44,7 @@ const ContactBanner = ({ heading, description, buttonLabel, href, external = fal
   }, [loaded, inView, reduce]);
 
   const button = (
-    <span className="contact-banner__button liquid-glass-strong">
+    <span className="contact-banner__button">
       {buttonLabel}
       <ArrowUpRight size={18} aria-hidden="true" />
     </span>
@@ -57,11 +52,7 @@ const ContactBanner = ({ heading, description, buttonLabel, href, external = fal
 
   return (
     <div className="contact-banner__wrap">
-      <motion.section
-        ref={ref}
-        style={{ borderTopLeftRadius: radius, borderTopRightRadius: radius }}
-        className="contact-banner on-dark"
-      >
+      <section ref={ref} className="contact-banner on-dark">
         <video
           ref={videoRef}
           // #t=0.001 makes browsers paint a first frame without autoplaying
@@ -82,20 +73,18 @@ const ContactBanner = ({ heading, description, buttonLabel, href, external = fal
           </h2>
           <p className="body-muted contact-banner__desc">{description}</p>
           <div style={{ marginTop: 'var(--spacing-40)' }}>
-            <Magnetic>
-              {external ? (
-                <a href={href} className="contact-banner__link">
-                  {button}
-                </a>
-              ) : (
-                <Link href={href} className="contact-banner__link">
-                  {button}
-                </Link>
-              )}
-            </Magnetic>
+            {external ? (
+              <a href={href} className="contact-banner__link">
+                {button}
+              </a>
+            ) : (
+              <Link href={href} className="contact-banner__link">
+                {button}
+              </Link>
+            )}
           </div>
         </div>
-      </motion.section>
+      </section>
     </div>
   );
 };

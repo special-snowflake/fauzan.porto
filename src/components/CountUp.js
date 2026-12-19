@@ -9,7 +9,7 @@ import { animate, motion, useReducedMotion } from 'motion/react';
  * runs. The digits are written straight to the DOM node, so the 60fps tick never
  * re-renders React.
  */
-const CountUp = ({ value, delay = 1, duration = 1.6 }) => {
+const CountUp = ({ value, delay = 0.6, duration = 1.2 }) => {
   const match = String(value).match(/^(\d+)(.*)$/);
   const target = match ? Number(match[1]) : null;
   const suffix = match ? match[2] : '';

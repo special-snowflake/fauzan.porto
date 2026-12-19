@@ -2,14 +2,13 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactBanner from '@/components/ContactBanner';
-import Magnetic from '@/components/Magnetic';
 import ProjectStack from '@/components/ProjectStack';
 import IridescentBackdrop from '@/components/IridescentBackdrop';
 import ScrollCue from '@/components/ScrollCue';
 import CountUp from '@/components/CountUp';
 import HeroIntro from '@/components/HeroIntro';
 import Reveal from '@/components/Reveal';
-import TiltImage from '@/components/TiltImage';
+import Portrait from '@/components/Portrait';
 import { mapper, projectsInDisplayOrder } from '@/helpers/mapper';
 
 const data = mapper('dashboard');
@@ -76,7 +75,7 @@ const Home = () => {
               gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))'
             }}
           >
-            <TiltImage src={data.imageLeft} alt={data.name} priority />
+            <Portrait src={data.imageLeft} alt={data.name} priority />
 
             <Reveal delay={0.1}>
               <h2 className="heading-accent">{data.headline}</h2>
@@ -87,11 +86,9 @@ const Home = () => {
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--element-gap)', marginTop: 'var(--spacing-40)' }}>
                 {data.cta.map((button) => (
-                  <Magnetic key={button.href}>
-                    <Link href={button.href} className="pill-ghost">
-                      {button.label}
-                    </Link>
-                  </Magnetic>
+                  <Link key={button.href} href={button.href} className="pill-ghost">
+                    {button.label}
+                  </Link>
                 ))}
               </div>
             </Reveal>
@@ -115,12 +112,10 @@ const Home = () => {
           </div>
 
           <div style={{ marginTop: 'var(--spacing-64)' }}>
-            <Magnetic>
-              <Link href="/projects" className="pill-ghost">
-                {projects.viewAllLabel}
-                {` (${projects.list.length})`}
-              </Link>
-            </Magnetic>
+            <Link href="/projects" className="pill-ghost">
+              {projects.viewAllLabel}
+              {` (${projects.list.length})`}
+            </Link>
           </div>
         </section>
 

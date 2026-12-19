@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { mapper } from '@/helpers/mapper';
 
 /**
- * Top Navigation Bar — fixed transparent 66px header.
+ * Top Navigation Bar — fixed transparent 64px header.
  * No background fill at the top: `mix-blend-mode: difference` (see .site-header)
  * keeps type legible over both the iridescent hero and the white editorial
  * sections. Past the top it becomes a frosted bar that hides on scroll down and
